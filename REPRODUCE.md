@@ -59,9 +59,7 @@ What it does let you do is check the part where the paper's claims actually live
 whether SR is a coherent construct, whether the statistics support the conclusions,
 whether n=22 is enough, whether the failure of H5 means what we say it means.
 
-The coordination substrate that produced R(K) (U.S. Provisional Patent Application
-#64/042,046) is unreleased pending counsel review. When that changes, step 1 becomes
-reproducible too, and this section gets rewritten.
+BAION publishes its company-reported filing history on the [evidence page](https://baion.dev/evidence). The engine source and full internal harness remain private.
 
 ## What's in here
 

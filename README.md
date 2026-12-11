@@ -92,13 +92,18 @@ Everything you need to make any of those arguments is in this repo — the promp
 
 ## License
 
-- **Code** (reproduction scripts in `analysis/`): Apache License 2.0 — see [`LICENSE`](LICENSE).
-- **Paper text:** CC BY-NC-ND 4.0.
+- **Code in [`analysis/`](analysis/)** is licensed under the [Apache License 2.0](LICENSE).
+- **[`data/`](data/) and repository documentation** (`README.md`, `REPRODUCE.md`, `ERRATA.md`, `ADDENDUM_SR-01.md`) are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- **Archived study PDF in [`paper/`](paper/)** is licensed under [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 
-Patent and trademark rights are not licensed under the CC license (CC BY-NC-ND 4.0 §2(b)(2)). The Apache-2.0 patent grant applies **only to the code in this repository** and does not extend to any other BAION methods, systems, or substrate; methods described may be subject to pending or issued patents held by BAION Systems LLC or Steven A. Mullins Jr.
+Statutory exceptions and limitations, such as fair use, are unaffected by these licenses.
+
+Patent and trademark rights are outside the scope of the Creative Commons licenses. Section 3 of the Apache License 2.0 defines the patent grant for the code in `analysis/`.
 
 Copyright 2026 BAION Systems LLC.
 
 ## Cite
+
+Study author: Steven A. Mullins Jr.
 
 > Mullins Jr., S. A. (2026). *Synchronization Resistance: Measuring Multi-LLM Agreement Difficulty: A pre-registered five-hypothesis study (Battery 3C)*. Zenodo. https://doi.org/10.5281/zenodo.19953731
