@@ -1,3 +1,19 @@
+Licensing by material
+
+Copyright 2026 BAION Systems LLC
+Study author: Steven A. Mullins Jr.
+
+- analysis/ (code): Apache License 2.0. The full license text follows.
+- data/ and repository documentation (README.md, REPRODUCE.md, ERRATA.md,
+  ADDENDUM_SR-01.md): Creative Commons Attribution 4.0 International
+  (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+- paper/ (archived study PDF): Creative Commons
+  Attribution-NonCommercial-NoDerivatives 4.0 International
+  (CC BY-NC-ND 4.0), https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+Statutory exceptions and limitations, such as fair use, are unaffected by
+these licenses.
+
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
