@@ -15,7 +15,7 @@ Expected output:
 
 H1: rho=0.300 p=0.258   (v0.1.0: rho=0.30 p=0.26)  -> REPRODUCES
 H2: 18/20 R^2>0.90 (rep1)   (v0.1.0: 18/20)
-H3: MAE=0.0438   (v0.1.0: 0.07 -> CORRECTED to 0.04)
+H3: MAE=0.0433   (v0.1.0: 0.07 -> CORRECTED to 0.04)
 H4: 0/4 status flips   (v0.1.0: 0/4)
 H5: F<C<X<S means=[0.0, 0.718, 0.392, 0.713] monotone=False   (v0.1.0: ordering violated, FAIL)
 ```
@@ -61,6 +61,8 @@ analysis/
   reproduce.py                  the H1-H5 derivation
 paper/                          the manuscript (byte-identical to the Zenodo deposit)
 ```
+
+Companion run manifests (`manifest_K*.json`) are omitted. The public reproducer uses only the gate outputs, the corrected CSV (`data/battery3_ksweep.csv`), and study metadata (`data/manifest.json`).
 
 A gate file is the unit of measurement — one prompt, one K, one rep:
 

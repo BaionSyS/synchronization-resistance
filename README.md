@@ -28,8 +28,10 @@ python3 analysis/reproduce.py
 It prints the whole scorecard in a few seconds. **[REPRODUCE.md](REPRODUCE.md)** explains what's
 in the box — and states the boundary plainly: we publish the derivation (R(K) → SR → the five
 tests), not the measurement that produced R(K). Those values are here as **inputs we're asking
-you to check, not outputs you can currently regenerate**. The substrate that ran the sweep is
-unreleased pending counsel review.
+you to check, not outputs you can currently regenerate**. Companion run manifests
+(`manifest_K*.json`) are omitted; the public reproducer uses only the gate outputs, the
+corrected CSV, and study metadata. The substrate that ran the sweep is unreleased pending
+counsel review.
 
 ## Read it
 
