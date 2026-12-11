@@ -3,6 +3,20 @@
 Synchronization Resistance (SR) — v2
 BAION Bounce v3.1
 
+VERSION HISTORY
+---------------
+- April 2026 (historical): frozen 2026-04-06 primitive published with the
+  original reproduction package (PR #2). With the pre-correction six-peer gates
+  it reproduces the published v0.1.0 figures (H3 MAE = 0.0438).
+- July 2026 (current, PR #5, merged 2026-07-20 UTC): fail-closed loading
+  (missing/malformed r_values aborts instead of silently becoming zeros) plus
+  two inference edge-case fixes (R0 uses the measured K=0 point with a
+  fitted-intercept fallback; residual bootstrap on the fixed K grid). Point
+  estimates on data containing a measured K=0 gate are unchanged; with the
+  corrected five-valid-peer gates it reproduces the corrected scorecard
+  (H3 MAE = 0.0433). The H3 0.0438 -> 0.0433 change comes from the SR-01 data
+  correction, not from this primitive change.
+
 The idea: instead of reporting R at a single K, measure how hard it is
 to make the models synchronize. This combines snapshot (K=0) and dynamics
 (coupling response) into a single number per dimension.
@@ -58,7 +72,9 @@ You only need K=0 and one test K (e.g., K=0.5):
   SR = K_test · (τ - R₀) / (R(K_test) - R₀)
 
 This means the replay tool needs exactly 2 runs, not 5.
-Shortcut error vs full sweep TBD — needs systematic comparison in Battery 3.
+Shortcut error vs full sweep — comparison completed in Battery 3 (H3):
+two-point vs full-sweep MAE = 0.0433 on the corrected gates (0.0438
+pre-SR-01), rounded to 0.04 in the scorecard.
 """
 
 import json

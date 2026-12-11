@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-# Battery 3C H1-H5 re-derivation — verify | reproducibility receipt for the H3 MAE retract-rewrite
-# Spec: SCIENCE/BOUNCE/BATTERY_3C_SR_KSWEEP/BATTERY_3C_H1H5_RESULTS_v0.1.1 ; BUG_LEDGER/BOUNCE row B3C-MAE-1
-# Backend: reads immutable raw gates bounce/results/BATTERY3/k_sweep/ via frozen synchronization_resistance.py
+# Battery 3C H1-H5 re-derivation — public reproducibility receipt for the H3 MAE correction
+# Study: Battery 3C SR K-sweep (OSF project xv9j6; results v0.1.0); correction: SR-01 (ADDENDUM_SR-01.md)
+# Backend: reads the committed raw gates in data/k_sweep/ via analysis/synchronization_resistance.py
 """
-Re-derives all five Battery 3C hypotheses from the immutable 2026-04-07 raw gate
-files using the frozen canonical SR functions, to settle the 0.04-vs-0.07 H3 MAE
-drift discovered 2026-06-01. Result: H1/H2/H4/H5 reproduce exactly; H3 MAE = 0.04
-(0.044, 3-rep mean), NOT the v0.1.0-published 0.07. See spec Amendment Record.
+Re-derives all five Battery 3C hypotheses from the committed 2026-04-07 raw gate
+files using the SR functions, to settle the 0.04-vs-0.07 H3 MAE
+drift discovered 2026-06-01. Result on the corrected (SR-01, five-valid-peer)
+gates: H1/H2/H4/H5 reproduce exactly; H3 MAE = 0.0433 (rounded to 0.04 in the
+scorecard). On the pre-correction six-peer gates the same derivation gives the
+published v0.1.0 figure, H3 MAE = 0.0438. See spec Amendment Record.
 
 WHY this is committed alongside the data (not run from a scratch dir): the
 defect being corrected is a reproducibility gap; the fix must itself be
@@ -16,13 +18,14 @@ import json, glob, os, sys
 from collections import defaultdict
 import numpy as np
 
-# PUBLISHED COPY: the only change from the internal original is these six lines --
-# absolute source-tree paths rebound to repo-relative ones. The derivation below is
-# byte-identical. Original SHA-256:
+# PUBLISHED COPY: the internal original's absolute source-tree paths are rebound
+# to repo-relative ones in the six lines below. The derivation body is otherwise
+# unchanged from the internal receipt except for audit-driven header/provenance
+# notes (2026-12-11). Original (internal) SHA-256:
 #   0100ca71c7411042cafc35ed0ef0b2430e1fd4f1fce6371cf727f7f03c344910
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "analysis"))
-from synchronization_resistance import compute_sr, two_point_sr  # frozen 2026-04-06
+from synchronization_resistance import compute_sr, two_point_sr  # July 2026 corrected primitive (PR #5); study ran against the frozen 2026-04-06 copy
 
 BASE = f"{REPO}/data/k_sweep"                       # immutable, committed 2026-04-07
 MAN = json.load(open(f"{REPO}/data/manifest.json"))
