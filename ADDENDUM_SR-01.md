@@ -25,7 +25,9 @@ The other **62 series are unaffected** — all six models responded, so there wa
 
 ## The disposition: the headline survives
 
-Re-deriving all five hypotheses from the corrected data (same frozen `analysis/synchronization_resistance.py`, same `analysis/reproduce.py`):
+Re-deriving all five hypotheses from the corrected data with the July corrected primitive
+(`analysis/synchronization_resistance.py` as corrected by PR #5) and the same
+`analysis/reproduce.py` derivation:
 
 | Hypothesis | Published | Corrected | Change |
 |---|---|---|---|
@@ -36,6 +38,40 @@ Re-deriving all five hypotheses from the corrected data (same frozen `analysis/s
 | H5 — category discrimination | ordering violated, **FAIL** | ordering violated, **FAIL** | none |
 
 **No status flips. No headline reversal.** H3's mean absolute error actually improves slightly. The correction changes four curves; it does not change a single one of the study's five dispositions.
+
+## Which code reproduces which numbers
+
+The study ran against the frozen 2026-04-06 primitive published with the original
+reproduction package (PR #2). The primitive in this repository is the July corrected
+version (PR #5, merged 2026-07-20 UTC: fail-closed loading plus the K=0-baseline and
+residual-bootstrap edge-case fixes) — it is not byte-identical to the April copy.
+
+- The April frozen primitive with the pre-correction six-peer gates reproduces the
+  published v0.1.0 figures, including H3 MAE = 0.0438.
+- The July corrected primitive with the corrected five-valid-peer gates reproduces
+  the corrected scorecard above, including H3 MAE = 0.0433.
+
+The primitive change itself does not move the H1–H5 point estimates (`reproduce.py`
+runs with `bootstrap=False` and every shipped series contains a measured K=0 gate);
+the H3 change from 0.0438 to 0.0433 comes from this data correction, not from the
+primitive change. Originals are preserved in git history.
+
+## What the machine-readable record does and does not contain
+
+`data/CORRECTION_SR-01.json` records the affected series and rosters, a method
+summary, and the disposition — it does **not** contain raw phase-angle receipts (the
+per-prompt phase angles behind the corrected R values are not in this package). The
+immutable July change set (data, primitive, and docs) is
+[`pull/5/files`](https://github.com/BaionSyS/synchronization-resistance/pull/5/files).
+The black-box reviewer check (item 3 under "How it was corrected") is reported as
+performed by the external reviewer — the identical per-point deltas and corrected
+scorecard as reported to us; the reviewer's harness is not in this repository.
+
+## Subsequent errata
+
+Post-publication corrections to the archived paper's tables and wording that postdate
+this addendum are recorded in [ERRATA.md](ERRATA.md) (dated 2026-12-11). The archived
+PDF is unchanged.
 
 ## How large were the changes
 
