@@ -10,16 +10,7 @@ We found a data-integrity defect in the raw measurements this repository asks yo
 
 Each sweep ran six local models. In four series, one model — `glm4_flash` — **failed to respond** (empty output). The primary receipts recorded this correctly (`peers_responding: 5`, `peers_failed: 1`, `ok: false`).
 
-The historical K-sweep replay script did not honor that flag. It iterated every round-0 peer and substituted a **zero** for each missing phase angle:
-
-```python
-pa = p.get('phase_angles', {})
-theta1 = pa.get('conclusion', 0)   # failed peer -> 0, not dropped
-theta2 = pa.get('basis', 0)
-theta3 = pa.get('effort', 0)
-```
-
-The failed model was therefore deposited into the field as a **sixth oscillator pinned at angle 0** — a phantom "agreer at zero." The gate then reported `member_count: 6`. The Kuramoto order parameter R was computed over six oscillators, one of which was an artifact. Correct handling excludes the failed peer and computes R over the **five valid** responders.
+Failed peers with `ok: false` were previously substituted as zero phase angles instead of excluded. The failed model was therefore counted as a **sixth oscillator pinned at angle 0** — a phantom "agreer at zero." The gate then reported `member_count: 6`. The Kuramoto order parameter R was computed over six oscillators, one of which was an artifact. The corrected pathway excludes failed peers so R is computed over the **five valid** responders.
 
 ## Which series
 
@@ -59,13 +50,13 @@ The phantom oscillator most affected the **effort** and **basis** dimensions (wh
 
 ## How it was corrected
 
-The correction was produced by the **same measurement pathway** that produced the originals — the real field engine and convergence gate, not a recomputation or a proxy — with one change: peers with `ok: false` are excluded before their phases are deposited, so only valid responders form the convergence set.
+The correction follows the same measurement pathway as the original sweeps, with one change: failed peers with `ok: false` are excluded instead of substituted as zero phase angles, so R is computed over the five valid responders.
 
 The correction was validated three ways before it was trusted:
 
 1. **Reproduction.** Running the *unmodified* (6-peer) pathway reproduces the published gate values **byte-for-byte** — establishing that the pathway is faithful on this machine.
 2. **Independent recompute.** At K=0 (no coupling), R is a closed-form Kuramoto order parameter; the corrected 5-peer values match a hand computation over the five stored phase angles exactly.
-3. **Independent audit.** An external reviewer, given the measurement engine as a black box, ran the identical correction and reported the identical per-point deltas and corrected scorecard.
+3. **Independent audit.** An external reviewer ran the identical correction and reported the identical per-point deltas and corrected scorecard.
 
 ## What changed in this repository
 
@@ -73,6 +64,7 @@ The correction was validated three ways before it was trusted:
 - `data/battery3_ksweep.csv` — the 44 corresponding rows regenerated.
 - `data/CORRECTION_SR-01.json` — machine-readable record of the defect, the affected series, the dropped peer, and per-point before/after values.
 - The original contaminated values are preserved in this repository's git history.
+- Companion run manifests (`manifest_K*.json`) are omitted. The public reproducer uses only the gate outputs, the corrected CSV, and study metadata.
 
 ## Reproduce it
 
